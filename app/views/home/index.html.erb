@@ -1,0 +1,59 @@
+<h1>Привет, это мой первый Rails-проект</h1>
+<p>Я понял, как работает маршрутизация, контроллеры и вьюхи</p>
+
+<p>Текущее время: <%= @time %></p>
+<p>Список продуктов: 
+<ul>
+  <% @products.each do |product| %>
+    <li>
+      <%= product %>
+      <form action="/remove_product" method="post" style="display: inline;">
+        <input type="hidden" name="product_name" value="<%= product %>">
+        <button type="submit">Удалить</button>
+      </form>
+    </li>
+  <% end %>
+</ul>
+ 
+
+
+<% if @products.size < 3 %>
+    <p>У нас мало товаров</p>
+    <p>Всего товаров: <%= @products.size %></p>
+<% else %>
+    <p>У нас много товаров!</p>
+    <p>Всего товаров: <%= @products.size %></p>
+<% end %>
+
+<p>X равен: <%= @x %></p>
+
+<% if @x == 67 %>
+    <p> прикольно, прикол присутствует </p>
+<% else %>
+    <p> прикола нету( </p>
+<% end %>
+
+<h1> Счётчик </h1>
+<p> Счётчик равен: <%= @count %> </p>
+<% if @count == 0 %>
+    <p> Пошаманим со счётчиком... </p>
+    <% 5.times do %>
+        <% @count += 1 %>
+        <p> Счётчик равен: <%= @count %> </p>       
+    <%end%>
+    <p> Шаманство с счётчиком окончено </p>
+<%else%>
+    <p> Счётчик равен <%= @count%>, значит шаманить не надо </p>       
+<%end%>
+
+<h2> Добавить товар: <h2>
+<form action="/add_product" method="post">
+  <input type="text" name="product_name" placeholder="Название товара">
+  <button type="submit">Добавить</button>
+</form>
+
+
+
+
+
+
